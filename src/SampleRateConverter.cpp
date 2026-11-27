@@ -144,7 +144,7 @@ unsigned int SampleRateConverter<SType, TType>::convertFromTargetToSourceUpsampl
 	for ( float& sample = m_TargetToSourceTargetIncr; sample < 0.0f; sample += targetSamplesPerSourceSample )
 	{
 		// this value should be between 0 and 1
-		const float tempTargetToSourceTargetIncr = sample + 1.0f;
+		const float tempTargetToSourceTargetIncr = std::max( 0.0f, sample + 1.0f );
 
 		// linearly interpolate
 		const float fraction = std::fmod( tempTargetToSourceTargetIncr, 1.0f );
